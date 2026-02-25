@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RH CONEXA - Tecnologia e Gestão para PMEs</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0a0a0f;
+        }
+
+        @keyframes gradient-x {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .animate-gradient-x {
+            background-size: 200% 200%;
+            animation: gradient-x 15s ease infinite;
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glow-card:hover {
+            box-shadow: 0 0 30px rgba(34, 211, 238, 0.15);
+        }
+
+        .logo-text {
+            background: linear-gradient(to right, #ffffff, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.04em;
+        }
+
+        .logo-subtext {
+            color: #64748b;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .text-shadow-lg {
+            text-shadow: 0 0 40px rgba(34, 211, 238, 0.2);
+        }
+
+        @keyframes whatsapp-pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(34, 197, 94, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            }
+        }
+
+        .whatsapp-float {
+            animation: whatsapp-pulse 2s infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #164e63;
+            border-radius: 10px;
+        }
+
+        .video-container {
+            box-shadow: 0 0 50px rgba(6, 182, 212, 0.1);
+            position: relative;
+            background: #000;
+        }
+
+        .video-overlay {
+            background: linear-gradient(0deg, rgba(10, 10, 15, 1) 0%, rgba(10, 10, 15, 0) 50%);
+        }
+    </style>
+</head>
+
+<body class="text-gray-100 selection:bg-cyan-500/30 overflow-x-hidden text-left">
+
+    <!-- Efeitos de Fundo -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none overflow-hidden z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-900/10 blur-[120px] rounded-full"></div>
+        <div class="absolute bottom-[10%] right-[-10%] w-[40%] h-[40%] bg-cyan-900/10 blur-[100px] rounded-full"></div>
+    </div>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <a href="https://wa.me/553591504088?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20o%20RH%20CONEXA."
+        target="_blank"
+        class="fixed bottom-6 right-6 z-[100] bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 hover:scale-110 transition-all duration-300 flex items-center justify-center whatsapp-float"
+        aria-label="Contatar via WhatsApp">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+            <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.483 8.413-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.308 1.654zm6.757-4.791c1.513.898 3.242 1.372 5.008 1.373h.001c5.445 0 9.876-4.431 9.878-9.877.001-2.64-1.03-5.122-2.906-6.997-1.875-1.875-4.355-2.907-6.992-2.908h-.001c-5.447 0-9.878 4.432-9.88 9.878-.001 1.902.544 3.745 1.574 5.33l-.944 3.444 3.522-.924zm10.963-7.135c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.886 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.246-1.388-.829-.739-1.39-1.652-1.552-1.932-.163-.28-.017-.432.122-.57.125-.124.279-.326.419-.49.14-.163.186-.326.419-.49.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.49-.07-.14-.63-1.517-.863-2.078-.225-.544-.453-.47-.63-.478-.163-.007-.349-.009-.535-.009-.186 0-.489.07-.745.349-.256.281-.978.955-.978 2.33s1.001 2.703 1.141 2.889c.14.186 1.972 3.01 4.777 4.221.667.288 1.188.46 1.594.589.67.213 1.28.183 1.762.11.537-.081 1.647-.673 1.88-1.321.232-.647.232-1.202.163-1.321-.07-.118-.256-.186-.535-.326z" />
+        </svg>
+    </a>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-4 md:py-6 bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center text-left">
+            <div class="flex flex-col cursor-pointer group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <span class="text-xl md:text-2xl font-black logo-text leading-tight tracking-tighter">RH CONEXA</span>
+                <span class="logo-subtext font-bold text-[10px] md:text-xs">Tecnologia e Gestão</span>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-10 text-sm font-semibold text-gray-400 text-left">
+                <a href="#video-vendas" class="hover:text-white transition-colors">Como Funciona</a>
+                <a href="#sistema" class="hover:text-white transition-colors">KPIs</a>
+                <a href="#entregas" class="hover:text-white transition-colors">A Consultoria</a>
+                <a href="#precos" class="hover:text-white transition-colors">Preços</a>
+                <a href="#contato"
+                    class="bg-cyan-600 hover:bg-cyan-500 text-white px-7 py-2.5 rounded-full font-bold shadow-lg shadow-cyan-600/30 transition-all active:scale-95 text-shadow text-white">
+                    Teste Grátis
+                </a>
+            </div>
+
+            <button id="menu-toggle" class="lg:hidden text-white p-2 focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] bg-[#0a0a0f] hidden flex-col items-center justify-center gap-8 text-2xl p-6 text-center text-white">
+        <a href="#video-vendas" class="mobile-link font-bold">Como Funciona</a>
+        <a href="#sistema" class="mobile-link font-bold">KPIs</a>
+        <a href="#entregas" class="mobile-link font-bold">Consultoria</a>
+        <a href="#precos" class="mobile-link font-bold">Preços</a>
+        <a href="#contato"
+            class="mobile-link bg-cyan-600 w-full py-5 rounded-2xl font-black uppercase tracking-widest text-lg text-center text-white">Teste
+            Grátis</a>
+        <button id="menu-close" class="absolute top-8 right-8 text-white p-2 bg-white/5 rounded-full">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center text-left">
+            <div class="relative z-10">
+                <h1
+                    class="text-4xl md:text-6xl xl:text-7xl font-black text-white mb-6 leading-[1.1] tracking-tighter text-shadow">
+                    Sua empresa não pode crescer <br />
+                    <span
+                        class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 animate-gradient-x text-shadow-lg text-shadow">
+                        sem controle de equipe.
+                    </span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-xl leading-relaxed font-medium">
+                    Organize o seu RH de vez! Um time de consultores especialistas, para diagnosticar, pensar e
+                    organizar a sua empresa!
+                </p>
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                    <a href="#contato"
+                        class="w-full sm:w-auto bg-cyan-600 hover:bg-cyan-500 text-white px-10 py-5 rounded-2xl font-black text-lg transition-all shadow-[0_0_40px_rgba(6,182,212,0.3)] uppercase tracking-tight text-center">
+                        QUERO ORGANIZAR MEU RH
+                    </a>
+                    <a href="#video-vendas"
+                        class="w-full sm:w-auto bg-white/5 hover:bg-white/10 text-white px-10 py-5 rounded-2xl font-black text-lg transition-all border border-white/10 uppercase tracking-tight text-center flex items-center justify-center gap-3 group">
+                        <svg class="w-6 h-6 text-cyan-500 group-hover:scale-110 transition-transform"
+                            fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z">
+                            </path>
+                        </svg>
+                        ASSISTIR VÍDEO
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative hidden lg:block">
+                <div class="absolute -inset-4 bg-cyan-500/20 blur-[100px] rounded-full text-left"></div>
+                <div class="relative rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl text-left">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800"
+                        alt="Liderança e Gestão"
+                        class="w-full h-[550px] object-cover hover:scale-105 transition-transform duration-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-60">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboards de KPIs -->
+    <section id="sistema" class="py-24 px-6 bg-white/[0.02] border-y border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2
+                    class="text-3xl md:text-5xl font-black text-white mb-4 tracking-tighter italic text-shadow text-center">
+                    Tecnologia Simples e Poderosa</h2>
+                <p class="text-gray-400 font-medium max-w-2xl mx-auto italic text-center">Dashboards analíticos que
+                    traduzem dados complexos em ações e eficiência.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                <!-- Turnover -->
+                <div
+                    class="bg-[#12121a] border border-white/10 p-8 rounded-[2.5rem] glow-card transition-all relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <svg class="w-12 h-12 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z">
+                            </path>
+                        </svg>
+                    </div>
+                    <span
+                        class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 block mb-2 leading-none text-left">Turnover
+                        Anual</span>
+                    <div class="text-4xl font-black text-white mb-4 leading-none tracking-tighter text-left">12.5%</div>
+                    <p
+                        class="text-[10px] font-bold text-red-500 uppercase tracking-widest bg-red-500/10 px-2 py-1 rounded-full inline-block">
+                        Reduzido em 3% no TRIMESTRE </p>
+                </div>
+                <!-- eNPS -->
+                <div
+                    class="bg-[#12121a] border border-white/10 p-8 rounded-[2.5rem] glow-card transition-all relative overflow-hidden group text-left">
+                    <span
+                        class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 block mb-2 leading-none text-left">eNPS
+                        (Clima)</span>
+                    <div class="text-4xl font-black text-white mb-4 leading-none tracking-tighter text-left text-left">
+                        72</div>
+                    <div
+                        class="flex gap-1 h-1.5 w-full bg-white/5 rounded-full overflow-hidden mb-4 text-left text-left">
+                        <div class="bg-red-500 w-[20%]"></div>
+                        <div class="bg-yellow-500 w-[30%]"></div>
+                        <div class="bg-green-500 w-[50%] shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
+                    </div>
+                    <p class="text-[10px] font-bold text-green-500 uppercase tracking-widest leading-none text-left">
+                        Zona de Excelência</p>
+                </div>
+                <!-- Absenteísmo -->
+                <div
+                    class="bg-[#12121a] border border-white/10 p-8 rounded-[2.5rem] glow-card transition-all relative overflow-hidden group text-left">
+                    <span
+                        class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 block mb-2 leading-none text-left">Absenteísmo</span>
+                    <div class="text-4xl font-black text-white mb-4 leading-none tracking-tighter text-left">1.8%</div>
+                    <div class="flex items-end gap-1 h-6">
+                        <div class="flex-1 bg-cyan-500/20 h-2 rounded-sm text-left"></div>
+                        <div class="flex-1 bg-cyan-500/40 h-4 rounded-sm text-left text-left"></div>
+                        <div class="flex-1 bg-cyan-500 h-6 rounded-sm shadow-[0_0_10px_rgba(6,182,212,0.3)] text-left">
+                        </div>
+                        <div class="flex-1 bg-cyan-500/40 h-3 rounded-sm text-left"></div>
+                    </div>
+                </div>
+                <!-- Contratações -->
+                <div
+                    class="bg-[#12121a] border border-white/10 p-8 rounded-[2.5rem] glow-card transition-all relative overflow-hidden group text-left">
+                    <span
+                        class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 block mb-2 leading-none text-left">Contratações</span>
+                    <div class="text-4xl font-black text-white mb-4 leading-none tracking-tighter text-left">08</div>
+                    <p
+                        class="text-[10px] font-bold text-gray-600 uppercase tracking-widest italic leading-none text-left">
+                        Aumento de 15% de eficiência </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estrutura de Entregas (Software + Consultoria) -->
+    <section id="entregas" class="py-24 md:py-32 px-6 text-left">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-20 gap-8">
+                <div class="max-w-3xl text-left">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[10px] font-black uppercase mb-6 tracking-widest text-left">
+                        Ecossistema Software + Consultoria
+                    </div>
+                    <h2
+                        class="text-4xl md:text-6xl font-black text-white tracking-tighter leading-tight italic text-left">
+                        Estrutura de Entregas</h2>
+                    <p
+                        class="text-xl text-gray-400 mt-6 font-medium leading-relaxed italic text-shadow text-left text-left">
+                        O RH CONEXA não é apenas uma plataforma; é um ecossistema projetado para reduzir drasticamente
+                        seus custos operacionais.
+                    </p>
+                </div>
+                <div
+                    class="bg-white/5 border border-white/10 p-6 rounded-2xl backdrop-blur-sm shrink-0 w-full md:w-auto text-center">
+                    <span class="text-cyan-500 font-black text-3xl md:text-4xl block leading-none">12 a 15</span>
+                    <span class="text-gray-400 uppercase font-bold text-[10px] tracking-[0.2em] block">Encontros
+                        Consultivos (somente no plano essencial)</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+                <div class="p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 border-glow text-left">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-500 mb-8 font-black shadow-inner">
+                        DX</div>
+                    <h4 class="text-xl font-black text-white mb-4 uppercase tracking-tighter">Diagnóstico & Estratégia
+                    </h4>
+                    <p class="text-gray-500 leading-relaxed font-medium">O consultor realiza diagnóstico pra entender as
+                        dores. Ele define as prioridades e entrega um Plano de Voo Estratégico. (plano essencial)
+                        <strong>Você executa, nós mentoramos.</strong>
+                    </p>
+                </div>
+                <div class="p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 border-glow text-left">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-red-500/10 flex items-center justify-center text-red-500 mb-8 font-black shadow-inner">
+                        $$</div>
+                    <h4 class="text-xl font-black text-white mb-4 uppercase tracking-tighter text-left">Redução Real de
+                        Custos</h4>
+                    <p class="text-gray-500 leading-relaxed font-medium text-left">A organização trabalhista e
+                        a retenção de talentos (Turnover) podem economizar até 30% da sua folha anual. O consultor
+                        monitora e cobra essas metas.</p>
+                </div>
+                <div class="p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 border-glow text-left">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 mb-8 font-black shadow-inner text-left">
+                        APP</div>
+                    <h4 class="text-xl font-black text-white mb-4 uppercase tracking-tighter text-left text-left">
+                        Gestão 24h na Nuvem</h4>
+                    <p class="text-gray-500 leading-relaxed font-medium text-left">Controle total de escalas, documentos
+                        e prontuários. Ensinamos você a organizar todas as suas pastas na nuvem seguindo as melhores
+                        práticas do mercado.</p>
+                </div>
+            </div>
+
+            <div
+                class="mt-16 bg-gradient-to-br from-white/[0.03] to-transparent p-12 rounded-[3.5rem] border border-white/10 text-left">
+                <div class="grid lg:grid-cols-2 gap-12 items-center text-left">
+                    <div class="text-left">
+                        <h3 class="text-2xl font-bold text-white mb-6 italic text-left">O que o Consultor entrega para
+                            você:</h3>
+                        <ul class="space-y-4 text-gray-400 font-medium text-left">
+                            <li class="flex gap-4 items-start text-left">
+                                <div class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2 shrink-0 text-left"></div>
+                                Avaliação ativa para evitar multas trabalhistas.
+                            </li>
+                            <li class="flex gap-4 items-start text-left">
+                                <div class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2 shrink-0 text-left"></div>
+                                Organização de fluxos de admissão e feedback.
+                            </li>
+                            <li class="flex gap-4 items-start text-left">
+                                <div class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2 shrink-0 text-left">
+                                </div> Cobrança ativa sobre indicadores de eNPS e clima organizacional.
+                            </li>
+                            <li class="flex gap-4 items-start text-left">
+                                <div class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2 shrink-0 text-left"></div> Ajuda
+                                com a organização dos documentos importantes.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-8 bg-cyan-500/5 rounded-3xl border border-cyan-500/10 text-left">
+                        <span
+                            class="text-[10px] font-black uppercase text-cyan-400 mb-4 block tracking-widest italic text-left">Visão
+                            Estratégica</span>
+                        <p class="text-gray-300 italic leading-relaxed text-sm text-left">"Não entregamos apenas
+                            tecnologia. Ensinamos seu RH a ser uma unidade de inteligência financeira, reduzindo gastos
+                            desnecessários com falhas humanas."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Time de Especialistas -->
+    <section id="consultores" class="py-24 px-6 bg-white/[0.02] border-y border-white/5 text-left">
+        <div class="max-w-7xl mx-auto text-left">
+            <div class="mb-16 text-center text-left">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[10px] font-black uppercase mb-6 tracking-widest text-center text-left">
+                    Acompanhamento Especialista (Plano Essencial)
+                </div>
+                <h2
+                    class="text-3xl md:text-5xl font-black text-white mb-4 tracking-tighter italic text-center text-left">
+                    Time de Consultores</h2>
+                <p class="text-gray-400 font-medium text-center italic text-shadow text-left text-center">Profissionais
+                    renomados para mentorar o seu negócio.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8 text-center text-left">
+                <div
+                    class="group p-8 rounded-[3rem] bg-white/5 border border-white/10 hover:border-cyan-500/50 transition-all text-center">
+                    <div
+                        class="w-32 h-32 rounded-full overflow-hidden mx-auto mb-6 border-4 border-white/10 text-center">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=200"
+                            alt="Consultor" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-lg font-black text-white text-center">Ricardo Siqueira</h4>
+                    <p
+                        class="text-cyan-400 text-[10px] font-black uppercase mt-1 tracking-widest italic leading-none text-center">
+                        MBA Gestão FGV</p>
+                </div>
+                <div
+                    class="group p-8 rounded-[3rem] bg-white/5 border border-white/10 hover:border-cyan-500/50 transition-all text-center">
+                    <div
+                        class="w-32 h-32 rounded-full overflow-hidden mx-auto mb-6 border-4 border-white/10 text-center">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200"
+                            alt="Consultora" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-lg font-black text-white text-center">Juliana Rocha</h4>
+                    <p
+                        class="text-cyan-400 text-[10px] font-black uppercase mt-1 tracking-widest italic leading-none text-center">
+                        Professor RH SENAC</p>
+                </div>
+                <div
+                    class="group p-8 rounded-[3rem] bg-white/5 border border-white/10 hover:border-cyan-500/50 transition-all text-center">
+                    <div
+                        class="w-32 h-32 rounded-full overflow-hidden mx-auto mb-6 border-4 border-white/10 text-center">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=200"
+                            alt="Consultora" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-lg font-black text-white text-center text-center">Dra. Beatriz Luz</h4>
+                    <p
+                        class="text-cyan-400 text-[10px] font-black uppercase mt-1 tracking-widest italic leading-none text-center text-center">
+                        Psicóloga & BP</p>
+                </div>
+                <div
+                    class="group p-8 rounded-[3rem] bg-white/5 border border-white/10 hover:border-cyan-500/50 transition-all text-center">
+                    <div
+                        class="w-32 h-32 rounded-full overflow-hidden mx-auto mb-6 border-4 border-white/10 text-center text-center">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200"
+                            alt="Consultor" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-lg font-black text-white text-center">Roberto Almeida</h4>
+                    <p
+                        class="text-cyan-400 text-[10px] font-black uppercase mt-1 tracking-widest italic leading-none text-center">
+                        Consultor SEBRAE</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vídeo estilo Netflix -->
+    <section id="video-vendas" class="py-24 px-6 relative overflow-hidden bg-[#0a0a0f] text-left">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-12 text-left">
+                <h2 class="text-2xl md:text-4xl font-black text-white mb-4 tracking-tighter italic text-left">
+                    O Próximo RH é o seu</h2>
+                <p class="text-gray-500 text-sm font-bold uppercase tracking-widest text-left">Assista e
+                    entenda como revolucionamos PMEs</p>
+            </div>
+
+            <div
+                class="video-container rounded-[2.5rem] overflow-hidden aspect-video relative group border border-white/10">
+                <iframe class="w-full h-full"
+                    src="https://www.youtube.com/embed/WXcrjdTWsR0?si=yxYSam-9subL9mI6&amp;controls=1"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planos -->
+    <section id="precos" class="py-24 md:py-40 px-6 relative overflow-hidden bg-white/[0.01] text-left">
+        <div class="max-w-7xl mx-auto text-left">
+            <div class="mb-20 text-left">
+                <h2
+                    class="text-4xl md:text-6xl font-black text-white mb-6 tracking-tighter italic text-shadow text-left">
+                    Planos de Investimento</h2>
+                <p class="text-lg text-gray-400 font-medium text-left">Contratos anuais desenhados para a estabilidade
+                    do seu RH.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 md:gap-10 items-stretch text-left">
+                <!-- Básico -->
+                <div
+                    class="bg-white/[0.02] border border-white/10 p-8 md:p-10 rounded-[3.5rem] flex flex-col hover:border-cyan-500/30 transition-all text-left">
+                    <div class="mb-10 text-left">
+                        <div class="w-3 h-3 bg-green-500 rounded-full mb-4 text-left"></div>
+                        <h3
+                            class="text-2xl font-black text-white mb-2 tracking-tighter uppercase italic text-cyan-500 text-left">
+                            1. Básico</h3>
+                        <p class="text-gray-500 text-[10px] font-black uppercase tracking-widest text-left">Organização
+                            Estruturada</p>
+                    </div>
+                    <div class="mb-10 text-left">
+                        <span
+                            class="text-gray-500 text-[10px] font-black uppercase tracking-[0.2em] block mb-2 leading-none text-left">Investimento
+                            Anual</span>
+                        <div class="flex items-baseline gap-1 text-left">
+                            <span class="text-white text-xl font-bold">R$</span>
+                            <span
+                                class="text-6xl md:text-7xl font-black text-white tracking-tighter text-shadow text-left">497</span>
+                            <span
+                                class="text-gray-500 font-bold uppercase text-xs tracking-widest ml-1 text-left">/mês</span>
+                        </div>
+                        <div
+                            class="mt-4 p-3 bg-green-500/10 rounded-xl border border-green-500/20 inline-block text-left text-left">
+                            <p
+                                class="text-green-500 text-[10px] font-black uppercase tracking-widest leading-none font-bold italic text-left">
+                                Pague o ano completo e economize R$ 974</p>
+                        </div>
+                    </div>
+                    <ul class="mb-10 space-y-4 flex-grow text-gray-400 font-medium text-[13px] leading-tight text-left">
+                        <li class="flex gap-3 items-center font-bold text-cyan-400 text-left text-left">
+                            <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 text-left"></div> Gerenciador de
+                            pessoas
+                        </li>
+                        <li class="flex gap-3 items-center text-left text-left">
+                            <div class="w-1.5 h-1.5 rounded-full bg-green-500 shrink-0 text-left"></div> Até 20
+                            funcionários
+                        </li>
+                        <li class="flex gap-3 items-center font-bold text-cyan-400 text-left text-left text-left">
+                            <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 text-left text-left">
+                            </div> 100gb armazenamento
+                        </li>
+                        <li class="flex gap-3 items-center font-bold text-cyan-400 text-left text-left text-left">
+                            <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 text-left"></div> 5 perfis MASTER
+                        </li>
+                        <li
+                            class="flex gap-3 items-center text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
+                            <div class="w-1.5 h-1.5 rounded-full bg-green-500 shrink-0 text-left"></div> Criador de
+                            escalas
+                        </li>
+                    </ul>
+                    <a href="#contato"
+                        class="w-full py-5 rounded-2xl font-black bg-white/5 text-white border border-white/10 uppercase tracking-widest text-[11px] text-center shadow-lg text-center">Assinar
+                        Plano Anual</a>
+                </div>
+
+                <!-- Essencial -->
+                <div
+                    class="bg-gradient-to-b from-white/[0.08] to-white/[0.01] border-cyan-600 border-[3px] p-8 md:p-10 rounded-[3.5rem] flex flex-col shadow-[0_0_60px_rgba(34,211,238,0.15)] scale-100 md:scale-105 z-10 relative text-left">
+                    <div
+                        class="absolute -top-5 left-1/2 -translate-x-1/2 bg-orange-600 text-white text-[10px] font-black px-6 py-2 rounded-full uppercase tracking-[0.3em] shadow-xl leading-none">
+                        Mais Escolhido</div>
+                    <div class="mb-10 text-left">
+                        <div class="w-3 h-3 bg-cyan-500 rounded-full mb-4 animate-pulse text-left"></div>
+                        <h3
+                            class="text-2xl font-black text-white mb-2 tracking-tighter italic uppercase text-cyan-400 text-left">
+                            2. Essencial</h3>
+                        <p
+                            class="text-cyan-500/80 text-[10px] font-black uppercase tracking-widest leading-none text-left">
+                            Evolução Acompanhada</p>
+                    </div>
+                    <div class="mb-10 text-left text-left text-left text-left">
+                        <span
+                            class="text-cyan-400 text-[10px] font-black uppercase tracking-[0.2em] block mb-2 leading-none text-left text-left">Investimento
+                            Anual</span>
+                        <div class="flex items-baseline gap-1 text-left text-left text-left text-left">
+                            <span class="text-white text-xl font-bold">R$</span>
+                            <span
+                                class="text-6xl md:text-7xl font-black text-white tracking-tighter text-shadow text-left text-left">997</span>
+                            <span
+                                class="text-gray-500 font-bold uppercase text-xs tracking-widest ml-1 text-left text-left">/mês</span>
+                        </div>
+                        <div
+                            class="mt-4 p-3 bg-green-500/10 rounded-xl border border-green-500/20 inline-block text-left text-left text-left">
+                            <p
+                                class="text-green-600 text-[10px] font-black uppercase tracking-widest leading-none font-bold italic text-left text-left">
+                                Pague o ano completo e economize R$ 974</p>
+                        </div>
+                    </div>
+                    <ul class="mb-10 space-y-4 flex-grow text-gray-200 font-medium text-[13px] leading-tight text-left">
+                        <li
+                            class="flex gap-3 items-center font-bold text-cyan-400 text-left text-left text-left text-left text-left">
+                            <div
+                                class="w-2 h-2 rounded-full bg-cyan-500 shrink-0 text-left text-left text-left text-left">
+                            </div> 12 a 15 encontros anuais
+                        </li>
+                        <li
+                            class="flex gap-3 items-center font-bold text-cyan-400 text-left text-left text-left text-left text-left">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 text-left text-left text-left text-left">
+                            </div> Acompanhamento c/ consultor
+                        </li>
+                        <li class="flex gap-3 items-center text-left text-left text-left text-left text-left">
+                            <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 text-left"></div> Até 50
+                            funcionários
+                        </li>
+                        <li
+                            class="flex gap-3 items-center font-bold text-cyan-400 text-left text-left text-left text-left text-left text-left text-left text-left">
+                            <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 text-left text-left"></div> 10
+                            perfis MASTER
+                        </li>
+                        <li
+                            class="flex gap-3 items-center font-bold text-cyan-400 text-left text-[11px] text-left text-left text-left text-left text-left text-left text-left text-left">
+                            <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 text-left"></div> Plataforma
+                            personalizada
+                        </li>
+                    </ul>
+                    <a href="#contato"
+                        class="w-full py-6 rounded-2xl font-black bg-cyan-600 text-white shadow-xl shadow-cyan-600/30 uppercase tracking-widest text-[11px] text-center text-shadow transition-all hover:bg-cyan-500 text-center text-center">Contratar
+                        Plano Anual</a>
+                </div>
+
+                <!-- Avançado -->
+                <div
+                    class="bg-white/[0.02] border border-white/10 p-8 md:p-10 rounded-[3.5rem] flex flex-col opacity-80 text-left">
+                    <div class="mb-10 text-left text-left text-left text-left text-left text-left">
+                        <div
+                            class="w-3 h-3 bg-gray-500 rounded-full mb-4 text-left text-left text-left text-left text-left text-left text-left text-left">
+                        </div>
+                        <h3
+                            class="text-2xl font-black text-white mb-2 tracking-tighter uppercase italic leading-none text-left text-left text-left text-left">
+                            3. Avançado</h3>
+                    </div>
+                    <div class="mb-12 text-left">
+                        <span class="text-4xl font-black text-white tracking-tighter uppercase italic text-left">Sob
+                            Consulta</span>
+                    </div>
+                    <ul class="mb-14 space-y-5 flex-grow text-gray-400 font-medium text-sm leading-tight text-left">
+                        <li
+                            class="flex gap-4 items-center font-bold uppercase text-[10px] tracking-widest text-left text-left text-left text-left text-left text-left text-left">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-gray-500 shrink-0 text-left text-left text-left text-left text-left text-left text-left text-left">
+                            </div> Utilizadores ilimitados
+                        </li>
+                        <li
+                            class="flex gap-4 items-center font-bold uppercase text-[10px] tracking-widest text-left text-left text-left text-left text-left text-left text-left">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-gray-500 shrink-0 text-left text-left text-left text-left text-left text-left text-left text-left">
+                            </div> Encontros Semanais
+                        </li>
+                        <li
+                            class="flex gap-4 items-start font-bold uppercase text-[10px] tracking-widest text-left text-left text-left text-left text-left text-left text-left text-left text-left">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-gray-500 shrink-0 mt-1.5 text-left text-left text-left text-left text-left text-left text-left text-left text-left">
+                            </div> Implementação Assistida
+                        </li>
+                    </ul>
+                    <a href="#contato"
+                        class="w-full py-5 rounded-2xl font-black bg-white/5 text-white border border-white/10 uppercase tracking-widest text-[11px] text-center transition-all hover:bg-white/10 text-center">Falar
+                        com Consultor</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cadastro -->
+    <section id="contato"
+        class="py-24 md:py-40 px-6 relative overflow-hidden text-left bg-[#08080c] text-left text-left">
+        <div
+            class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
+            <div
+                class="text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
+                <h2
+                    class="text-4xl md:text-7xl font-black text-white mb-8 tracking-tighter italic leading-none text-shadow text-left text-left text-left text-left text-left text-left">
+                    Pronto para <br /> o próximo nível?</h2>
+                <p
+                    class="text-xl text-gray-400 mb-12 font-medium leading-relaxed italic text-shadow text-left text-left text-left text-left text-left text-left text-left text-left">
+                    Solicite seu teste gratuito agora. Nossa equipe entrará em contato via WhatsApp para configurar seu
+                    ambiente.</p>
+
+                <div class="space-y-6">
+                    <div
+                        class="flex items-center gap-4 text-gray-300 text-left text-left text-left text-left text-left text-left text-left text-left">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-cyan-500 shadow-lg shrink-0 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <span
+                            class="font-bold text-xl tracking-tight leading-none text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">(35)
+                            9150-4088</span>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-white/[0.03] border border-white/10 p-8 md:p-14 rounded-[3.5rem] shadow-2xl backdrop-blur-sm relative z-10 text-left text-left text-left text-left text-left text-left text-left">
+                <form id="leadForm" class="space-y-6 text-left">
+                    <div
+                        class="text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
+                        <label
+                            class="block text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 mb-3 ml-1 leading-none text-left text-left text-left text-left">Nome
+                            Completo</label>
+                        <input type="text" id="formNome" required placeholder="João Silva"
+                            class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:border-cyan-500 focus:outline-none transition-all font-medium text-left text-left text-left text-left">
+                    </div>
+                    <div
+                        class="grid grid-cols-2 gap-6 text-left text-left text-left text-left text-left text-left text-left">
+                        <div
+                            class="text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
+                            <label
+                                class="block text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 mb-3 ml-1 leading-none text-shadow text-left text-left text-left">WhatsApp</label>
+                            <input type="tel" id="formWhatsApp" required placeholder="(35) 00000-0000"
+                                class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:border-cyan-500 focus:outline-none transition-all font-medium text-left text-left text-left text-left">
+                        </div>
+                        <div
+                            class="text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
+                            <label
+                                class="block text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 mb-3 ml-1 leading-none text-shadow text-left text-left text-left text-left text-left">Funcionários</label>
+                            <input type="number" id="formColabs" required placeholder="25"
+                                class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:border-cyan-500 focus:outline-none transition-all font-medium text-left text-left text-left">
+                        </div>
+                    </div>
+                    <div class="text-left">
+                        <label
+                            class="block text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 mb-3 ml-1 leading-none text-shadow text-left text-left text-left text-left">E-mail
+                            Corporativo</label>
+                        <input type="email" id="formEmail" required placeholder="joao@empresa.com.br"
+                            class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:border-cyan-500 focus:outline-none transition-all font-medium text-left text-left">
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-6 rounded-2xl font-black bg-cyan-600 hover:bg-cyan-500 text-white transition-all shadow-xl shadow-orange-600/20 uppercase tracking-widest text-sm mt-4 text-shadow text-center">
+                        Solicitar Testar Agora
+                    </button>
+                </form>
+
+                <div id="formSuccess"
+                    class="hidden text-center py-10 space-y-6 text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+                    <div
+                        class="w-20 h-20 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mx-auto text-center text-center text-center text-center text-center">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3
+                        class="text-2xl font-bold text-white tracking-tight text-shadow text-center text-center text-center text-center text-center text-center">
+                        Redirecionando...</h3>
+                    <p
+                        class="text-gray-400 font-medium italic text-center text-center text-center text-center text-center text-center text-center">
+                        Prepare o seu negócio para o próximo nível.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-24 px-6 border-t border-white/5 text-center">
+        <div
+            class="max-w-7xl mx-auto text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center">
+            <div class="flex flex-col mb-12 cursor-pointer text-center text-center text-center text-center text-center text-center text-center text-center text-center text-center"
+                onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <span
+                    class="text-xl md:text-2xl font-black logo-text leading-tight transition-all tracking-tighter text-center">RH
+                    CONEXA</span>
+                <span class="logo-subtext font-bold leading-none text-center">Tecnologia e Gestão</span>
+            </div>
+            <p
+                class="text-[9px] md:text-[10px] font-bold text-gray-600 tracking-[0.4em] uppercase leading-relaxed text-shadow text-center text-center text-center text-center text-center text-center text-center">
+                © 2026 RH CONEXA. TODOS OS DIREITOS RESERVADOS.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav');
+                navbar.classList.replace('py-6', 'py-4');
+            } else {
+                navbar.classList.remove('glass-nav');
+                navbar.classList.replace('py-4', 'py-6');
+            }
+        });
+
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuClose = document.getElementById('menu-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        const toggleMenu = () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            document.body.classList.toggle('overflow-hidden');
+        };
+
+        menuToggle.onclick = toggleMenu;
+        menuClose.onclick = toggleMenu;
+        mobileLinks.forEach(link => link.onclick = toggleMenu);
+
+        const form = document.getElementById('leadForm');
+        const successMsg = document.getElementById('formSuccess');
+
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            const nome = document.getElementById('formNome').value;
+            const zap = document.getElementById('formWhatsApp').value;
+            const colabs = document.getElementById('formColabs').value;
+            const email = document.getElementById('formEmail').value;
+
+            const msg = `Olá! Gostaria de testar o RH CONEXA.\n\n` +
+                `*Dados do Lead:*\n- Nome: ${nome}\n- WhatsApp: ${zap}\n- Funcionários: ${colabs}\n- E-mail: ${email}`;
+
+            const url = `https://wa.me/553591504088?text=${encodeURIComponent(msg)}`;
+            form.classList.add('hidden');
+            successMsg.classList.remove('hidden');
+            setTimeout(() => { window.location.href = url; }, 1000);
+        };
+    </script>
+</body>
+
+</html>
